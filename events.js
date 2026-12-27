@@ -1,0 +1,22 @@
+export const E=[
+ ["2026-03-14","六","Taipei | Claude Code for Everyone","Everyone","n","Meetup #2，工程、產品設計、商業營運三軌同步","中研院、PicCollage、Futureward Central","Natalie Lin、Ling Wu、Raj Sivakumar","claude-taipei-2","大型 meetup"],
+ ["2026-04-09","四","Taipei | Claude Code for Developers","Developers","j","高見龍主講〈AI 許願學〉，加上 Lightning Talks 與 Open Space","萬華區（西門町）","Justin Shaw、Hana Chang、Leo Chiang、Cloudia Xu","2ux70uqz","開發者"],
+ ["2026-05-02","六","Taipei | Claude and AI Ethics","AI 倫理","n","小型讀書會式討論：負責任的 AI 該由誰決定，中英雙語並有線上直播","中正區＋線上","Natalie Lin、Peter、Ly、mashbean、Jocelyn","claude-taipei-3","討論會"],
+ ["2026-05-09","六","Taipei | Claude Cowork Workshop for Beginners","Cowork","j","Claude Desktop 與 Cowork 入門工作坊，加上業界講者座談","N24 台北方舟","Justin Shaw 與 Onboard、FUTUREMODE 等共同主辦","purwya66","工作坊"],
+ ["2026-05-20","三","Taipei | Claude Code for Artists","藝術","n","四位藝術家示範如何把 Claude 用進創作，接著 Q&A 與交流","內湖區藝廊","Natalie Lin、Jade Lu、Nicci Yin","claude-taipei-4","主題 meetup"],
+ ["2026-06-05","五","Taipei | Claude Code for Campus @ NTUT","校園","j","不寫程式也能用 Claude Code 做 App，學生 Lightning Talks 與 Kahoot","國立臺北科技大學","Justin Shaw、Hana Chang、Cloudia Xu","m7jb98oi","校園"],
+ ["2026-06-12","五","Taipei | Claude Code for Developers","Developers","n","三位工程背景的創辦人示範自己的 Claude Code 工作流程","大安區","Natalie Lin、Wilson Huang","claude-taipei-5","開發者"],
+ ["2026-07-02","四","Taipei | Claude Meetup for Marketers / GTM","行銷","n","沒有講者和簡報的小組圓桌，聊行銷人怎麼用 Claude","AAMA 共學共創基地","Natalie Lin、Felice Wu","claude-taipei-6","圓桌"],
+ ["2026-07-04","六","Taipei | Code with Claude Workshop","Code w/ Claude","j","Code with Claude Tokyo 心得，加上 Anthropic 準備的 How we Claude Code 工作坊","松山區","Justin Shaw、Cloudia Xu","claude-u8gm","工作坊"],
+ ["2026-07-25","六","Taipei | Claude Meetup x Music","音樂","n","DJ 與音樂創作者的三段 demo，之後是跳舞交流","中山區","Natalie Lin","claude-taipei-7","主題 meetup"],
+ ["2026-08-06","四","Taipei | Claude Code Skill Evals Workshop","Skill Evals","j","為已經寫好的 Claude Code Skill 設計一套 evals","信義區","Justin Shaw、Cloudia Xu","claude-lbtz","工作坊"],
+ ["2026-08-15","六","Taipei | Claude Meetup x Product","產品","n","產品人的小組圓桌，大雨中幾乎所有人都到了","PicCollage","Natalie Lin、David Tseng","claude-taipei-8","圓桌"],
+ ["2026-08-21","五","Kaohsiung | Claude Meetup","高雄","e","主題分享〈你的錢都花在哪了〉，其餘時間自由交流","高雄鳳山區","高見龍","claude-kaohsiung","城市 meetup"],
+ ["2026-08-29","六","Taichung | Claude Meetup","台中","e","主題分享〈有時候 AI 好像沒那麼聰明？〉，帶筆電來現寶","台中東區","高見龍","claude-taichung","城市 meetup"],
+ ["2026-09-05","六","Taipei | Claude Code Meetup x Founders","創辦人","n","三位創辦人 demo 他們怎麼用 Claude","MAJI","Natalie Lin","claude-taipei-9","主題 meetup"],
+ ["2026-09-20","日","Taipei | Claude Code Build Day","Build Day","j","新模型上線當天動手做，Delight、Breakthrough、Everyday 三條挑戰","信義區","Justin Shaw、Cloudia Xu","claude-chk0","Build Day"],
+ ["2026-09-26","六","Taipei | 中秋節 Claude Meetup","中秋 BBQ","all","三位大使首次聯手的戶外中秋 BBQ","中山區","Natalie Lin、高見龍、Justin Shaw","claude-taipei-10","Touch grass"],
+ ["2026-10-17","六","Taipei | Claude Meetup x Gaming","遊戲","n","AI 遊戲開發與 vibecode 遊戲的 demo，現場有遊戲可玩","大安區","Natalie Lin、Evan","claude-taipei-11","主題 meetup"],
+ ["2026-11-07","六","Taipei | Claude Meetup x Venture Capital","創投","n","投資人座談與 demo：創投怎麼用 Claude","台北","Natalie Lin","claude-taipei-12","主題 meetup"],
+ ["2026-11-26","四","Taipei | Claude Code Workshop","Mods","j","30 分鐘 Claude Code Mods 實作，加上會眾分享與分組交流","南港區","Justin Shaw","claude-9gpx","工作坊"]
+];

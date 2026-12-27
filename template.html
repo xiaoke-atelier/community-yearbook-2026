@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台灣 Claude 社群 2026 年度回顧</title>
+<meta name="description" content="2026 年台灣 Claude 社群的二十場活動回顧。勾選你今年參加過的場次，看看誰也在。">
+<meta property="og:title" content="台灣 Claude 社群 2026 年度回顧">
+<meta property="og:description" content="二十場活動、三座城市、三位社群大使。勾選你今年參加過的場次。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm thank-you yearbook the community fills in together
+   IDEA a community yearbook: the year as a wall calendar, each meetup a stamped ticket with its own photo
+   PICTURE the ambassadors' group photo up top, then a clay band of month columns where every event is a ticket
+   COLOUR one fixed light palette: white ground, Claude clay #c8603d field, warm ink #221b17, apricot #ffe2c9
+   TYPE Noto Sans TC 900 titles and body, Inter Tight for dates and figures
+   LAYOUT title, figures and photo across the top; clay board full width; timeline rows with photo and tick; phone stacks */
+:root{color-scheme:light;--bg:#fff;--ink:#221b17;--mute:#6b5f57;--clay:#c8603d;--clay2:#a94a2b;--line:#eadfd7;--soft:#fbf3ec;--apri:#ffe2c9}
+html{background:#fff;color:#221b17;scroll-padding-top:24px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#221b17;font:16px/1.7 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:hidden}
+a{color:var(--clay2);text-underline-offset:3px}
+button,input{font:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.12;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px}
+.lede{font-size:17px;max-width:46em;margin:0;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:24px}
+.figs div{padding:10px 8px 0 0}
+.figs b{display:block;font:700 clamp(28px,3.6vw,42px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.figs span{font-size:14px;color:var(--mute)}
+.ph{position:relative;border-radius:12px;overflow:hidden;background:#f0eee6;aspect-ratio:4/3}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .ph0{position:absolute;inset:0}
+.ph .ph0 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .ph0 small{display:block;font-weight:400;opacity:.9;font-size:13px}
+.ph .edit{position:absolute;right:8px;bottom:8px;display:none;gap:6px}
+body.amb .ph .edit{display:flex}
+.btn{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.btn.p{background:var(--ink);color:#fff}
+.btn.s{min-height:36px;padding:4px 10px;font-size:14px}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.board{background:var(--clay);color:#fff}
+.me{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:22px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.14)}
+.me p{margin:0;flex:1 1 260px}
+.me input{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid #fff;font-size:16px;width:12em;color:var(--ink)}
+.me .btn{border-color:#fff}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;align-items:end;min-height:280px}
+.mo{display:flex;flex-direction:column-reverse;gap:6px;height:100%}
+.mo h3{margin:6px 0 0;padding-top:6px;border-top:2px solid rgba(255,255,255,.75);font:600 14px/1.2 "Inter Tight","Noto Sans TC",sans-serif}
+.mo h3 small{font-weight:400;opacity:.85}
+.tk{position:relative;display:block;text-decoration:none;border-radius:6px;padding:6px 7px;font-size:13px;line-height:1.3;color:#221b17;background:#fff;box-shadow:0 2px 0 rgba(60,20,5,.28)}
+.tk i{display:block;font:600 12px/1.2 "Inter Tight",sans-serif;font-style:normal;opacity:.7}
+.tk.j{background:#221b17;color:#fff}
+.tk.e{background:var(--apri)}
+.tk.all{background:repeating-linear-gradient(135deg,#fff 0 8px,var(--apri) 8px 16px)}
+.tk.went::after{content:"✓";position:absolute;top:-7px;right:-5px;width:20px;height:20px;border-radius:50%;background:#1f7a4d;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.empty{font-size:13px;opacity:.6;padding:4px 0}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key em{width:22px;height:14px;border-radius:3px;background:#fff;display:inline-block}
+.key em.j{background:#221b17;outline:1px solid rgba(255,255,255,.6)}
+.key em.e{background:var(--apri)}
+.key em.all{background:repeating-linear-gradient(135deg,#fff 0 4px,var(--apri) 4px 8px)}
+.prelude{font-size:14px;margin:14px 0 0;opacity:.92}
+.tl{list-style:none;margin:24px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:6.5em minmax(0,1fr) minmax(0,230px);gap:20px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
+.dt b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.dt span{font-size:13px;color:var(--mute)}
+.tl h4{margin:0 0 2px;font-size:18px;line-height:1.35}
+.tl p{margin:0}
+.meta{font-size:14px;color:var(--mute);margin-top:4px!important}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);margin-right:6px;white-space:nowrap}
+.went-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px 4px 8px;border-radius:99px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-size:15px;user-select:none}
+.chk input{width:20px;height:20px;accent-color:#1f7a4d;margin:0}
+.chk.on{background:#e3f3ea;border-color:#9fd1b5}
+.who{font-size:14px;color:var(--mute)}
+.tl .ph{aspect-ratio:4/3;border-radius:10px}
+.tl .ph .ph0{font-size:14px}
+.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:20px}
+.hl div{border-top:2px solid var(--clay);padding-top:10px}
+.hl b{display:block;font:700 34px/1.1 "Inter Tight",sans-serif;color:var(--clay2);margin-bottom:6px}
+.hl p{margin:0;font-size:15.5px}
+.thanks{background:var(--soft)}
+.letter{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.amb{display:grid;gap:14px;align-content:start}
+.amb div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.amb strong{font-size:18px}
+.amb .n{grid-row:span 2;font:700 34px/1 "Inter Tight",sans-serif;color:var(--clay2);min-width:1.6em;text-align:center}
+.amb small{color:var(--mute);font-size:14px}
+.crew{font-size:15px;color:var(--mute)}
+.sig{font-weight:700;margin-top:18px}
+.src{font-size:14px;color:var(--mute)}
+.src ul{margin:6px 0 0;padding-left:1.2em}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:15px;display:none;z-index:9;max-width:90vw}
+
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.guide a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.guide a:hover{border-color:var(--ink)}
+.guide b{display:block;font-size:16px}
+.guide span{font-size:14px;color:var(--mute)}
+.mycard{display:none;gap:8px;flex-wrap:wrap}
+.mycard.on{display:flex}
+.kit{background:#f0eee6}
+.kitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-top:20px}
+.kitgrid figure{margin:0;background:#fff;border-radius:10px;padding:8px;display:grid;gap:6px}
+.kitgrid img{width:100%;height:auto;border-radius:6px;display:block}
+.kitgrid figcaption{font-size:13px;color:var(--mute)}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center;margin-top:16px}
+.stat canvas,#cardOut{width:100%;height:auto;border-radius:10px;display:block;background:#f0eee6}
+.design{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;max-width:44em}
+.design p{margin:4px 0}
+#cardDlg{max-width:460px}
+#cardDlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+@media(max-width:860px){.guide,.stat{grid-template-columns:minmax(0,1fr)}}
+.sm{display:none}
+details.fold>summary{cursor:pointer;font-weight:700;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:" ＋";color:var(--mute);font-weight:400}
+details.fold[open]>summary::after{content:" －"}
+@media(max-width:600px){
+.lg{display:none}.sm{display:inline}
+h1{font-size:30px}
+.lede{font-size:15.5px}
+.band{padding:26px 18px}
+.guide{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.guide a{padding:10px 6px;text-align:center}
+.guide b{font-size:14px}
+.guide span{display:none}
+.me p{font-size:14.5px}
+.mo h3 small{display:none}
+.tl li{grid-template-columns:minmax(0,1fr) 112px!important;gap:4px 14px!important;padding:16px 0}
+.tl .dt{grid-column:1}
+.tl li>div:nth-child(2){grid-column:1}
+.tl .ph{grid-column:2!important;grid-row:1 / span 2;width:112px;max-width:112px!important;align-self:start;border-radius:8px}
+.tl h4{font-size:16px}
+.tl p{font-size:14.5px}
+.meta{font-size:13px}
+.chk{min-height:36px;font-size:14px}
+.who{font-size:13px}
+.hl{gap:18px}
+.hl b{font-size:26px}
+.hl p{font-size:14.5px}
+.kitgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.letter p{font-size:15px}
+.amb small{font-size:13px}
+}
+dialog{border:0;border-radius:12px;padding:22px;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(34,27,23,.5)}
+dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--ink);border-radius:8px;font-size:16px;margin:10px 0 14px}
+@media(max-width:860px){.top,.letter{grid-template-columns:minmax(0,1fr)}.hl{grid-template-columns:repeat(2,minmax(0,1fr))}.tl li{grid-template-columns:6.5em minmax(0,1fr)}.tl .ph{grid-column:2;max-width:320px}}
+@media(max-width:760px){.months{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}.mo{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.5)}.mo h3{order:-1;border:0;margin:0;padding:6px 0 0;width:3.4em;flex:none}.empty{padding-top:6px}}
+@media(max-width:760px){.mo{display:grid!important;grid-template-columns:3.4em repeat(3,minmax(0,1fr));gap:8px!important;align-items:start}.mo h3{grid-column:1;grid-row:1 / span 2;width:auto!important;white-space:nowrap}.mo h3 small{display:block!important;font-size:12px;margin-top:2px}.mo .tk{grid-column:auto;height:50px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.mo .tk i{white-space:nowrap}.mo .empty{grid-column:2 / -1}}
+@media(max-width:520px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.hl{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:6px}.tl .ph{grid-column:1;max-width:none}.dt b{display:inline;font-size:22px;margin-right:8px}.me input{width:100%}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>台灣 Claude 社群<br>2026 年度回顧</h1>
+      <p class="lede"><span class="lg">從三月的第二場大型 meetup 到十一月的 Mods 工作坊，這一年台灣的 Claude 社群在台北、台中、高雄辦了二十場活動。這份回顧送給把每一場撐起來的大使們，也留給每一位來過的你。</span><span class="sm">今年台灣的 Claude 社群在台北、台中、高雄辦了二十場活動。送給撐起每一場的大使，也留給每一位來過的你。</span></p>
+      <div class="figs" aria-label="年度數字">
+        <div><b>20</b><span>場社群活動</span></div>
+        <div><b>3</b><span>座城市</span></div>
+        <div><b>3</b><span>位社群大使</span></div>
+        <div><b id="nMembers">~1,000</b><span id="nMembersL">3 月單場到場</span></div>
+      </div>
+    </div>
+    <div class="ph" data-key="_hero">
+      <div class="ph0"><img src="/covers/_hero.svg" alt="2026 年度主視覺：台北 101、一個大圓和代表二十場活動的二十個圓點" width="800" height="600"></div>
+      <div class="edit"><button class="btn s p" data-up="_hero">換照片</button><button class="btn s" data-rm="_hero">移除</button></div>
+    </div>
+  </div>
+  <div class="wrap guide" aria-label="這一頁可以怎麼用">
+    <a href="#tl"><b>第一次來</b><span>往下看二十場活動，一場一場怎麼來的。</span></a>
+    <a href="#me"><b>今年有來過</b><span>填暱稱、勾你去過的場次，就能拿到你自己的年度小卡。</span></a>
+    <a href="#kit"><b>社群大使</b><span>年度統計卡和二十張主圖都做好了，可以直接下載使用。</span></a>
+  </div>
+</header>
+
+<section class="board band" aria-label="每月活動">
+  <div class="wrap">
+    <div class="me" id="me">
+      <p id="meText">今年你去了哪幾場？填一個暱稱，再到下面的時間軸勾選。你的暱稱會公開顯示在你勾選的活動旁邊。</p>
+      <input id="nick" maxlength="20" placeholder="你的暱稱" aria-label="你的暱稱" autocomplete="nickname">
+      <button class="btn" id="saveNick">好</button>
+      <div class="mycard" id="mycard"><button class="btn p" id="makeCard" style="background:#fff;color:var(--ink)">產生我的年度小卡</button></div>
+    </div>
+    <div class="months" id="months">{{BOARD}}</div>
+    <div class="key">
+      <span><em></em>Natalie Lin 主辦</span>
+      <span><em class="j"></em>Justin Shaw 主辦</span>
+      <span><em class="e"></em>高見龍 主辦</span>
+      <span><em class="all"></em>三位大使聯手</span>
+    </div>
+    <p class="prelude">序曲：2025 年 12 月 30 日的 Claude Code Meetup Taipei，是這一切的起點。<span class="lg">點任一張票券，可以跳到那場活動。</span></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>二十場，一場一場來</h2>
+    <p class="lede"><span class="lg">日期、主題、地點與主辦人都來自各場 Luma 公開頁。勾一下「我有去」，看看還有誰也在。</span><span class="sm">資料來自各場 Luma 頁面。勾「我有去」，看看還有誰也在。</span></p>
+    <ol class="tl" id="tl">{{TL}}</ol>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>這一年留下來的幾件事</h2>
+    <div class="hl">
+      <div><b>~1,000 人</b><p><span class="lg">3 月 14 日的 Meetup #2 拆成工程、產品設計、商業營運三條軌道，分別在中研院、PicCollage、Futureward Central 同步進行。報名接近 2,000 人，三個場地幾乎都滿。</span><span class="sm">3/14 Meetup #2 分三軌、三個場地同步，報名近 2,000 人。</span></p></div>
+      <div><b>3 座城市</b><p><span class="lg">8 月社群走出台北：高見龍先在高雄、再到台中辦 meetup。高雄超過 120 人申請，台中的 Luma 頁面顯示 101 人參加。</span><span class="sm">8 月走出台北：高雄超過 120 人申請，台中 101 人參加。</span></p></div>
+      <div><b>第一次聯手</b><p><span class="lg">9 月 26 日的中秋節 Claude Meetup，是三位大使第一次一起辦活動：一場戶外 BBQ，小孩和狗狗都歡迎，重點是認識彼此，而不只是聊 AI。</span><span class="sm">中秋 BBQ 是三位大使第一次一起辦，小孩和狗狗都歡迎。</span></p></div>
+      <div><b>不只寫程式</b><p><span class="lg">Natalie 把 meetup 帶進 AI 倫理、藝術、音樂、行銷、產品、遊戲、創辦人與創投，讓不同領域的人都找得到自己的那一場。</span><span class="sm">從 AI 倫理到藝術、音樂、遊戲、創投，每個領域都有自己的一場。</span></p></div>
+      <div><b>150 個座位</b><p><span class="lg">6 月 5 日的 Claude Code for Campus 走進國立臺北科技大學，現場示範不寫程式也能用 Claude Code 做出 App，學生也上台做 Lightning Talk。</span><span class="sm">6/5 走進北科大，示範不寫程式也能做 App，學生也上台分享。</span></p></div>
+      <div><b>200+ 報名</b><p><span class="lg">11 月 26 日的 Mods 工作坊，主辦人說兩天內報名就破 200 人，場地只容得下約 50 人。動手做的工作坊，一直是最難搶的位子。</span><span class="sm">11/26 Mods 工作坊兩天破 200 人報名，場地只容約 50 人。</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band kit" id="kit">
+  <div class="wrap">
+    <h2>給大使的素材包</h2>
+    <p class="lede"><span class="lg">年度統計卡和每一場的主圖都已經做好，下載就能貼到社群、簡報或謝卡上。想換成現場照片的話，用頁尾的「大使登入」就能替換網頁上的圖。</span><span class="sm">統計卡和每場主圖都做好了，下載就能用。想換成現場照片，用頁尾的「大使登入」。</span></p>
+    <div class="stat">
+      <canvas id="statCanvas" width="1080" height="1350" aria-label="2026 年度統計卡"></canvas>
+      <div>
+        <h3 style="margin:0 0 6px">2026 年度統計卡</h3>
+        <p style="margin:0 0 12px"><span class="lg">二十場活動、三座城市、三位大使，和代表每一場的二十個圓點。尺寸 1080×1350，適合 Instagram 和 Threads。</span><span class="sm">1080×1350，適合 IG 和 Threads。</span></p>
+        <button class="btn p" id="dlStat">下載統計卡</button>
+      </div>
+    </div>
+    <div class="kitgrid">{{KIT}}</div>
+  </div>
+</section>
+
+<section class="band thanks">
+  <div class="wrap letter">
+    <div>
+      <h2>謝謝你們</h2>
+      <p>Natalie、Justin、高見龍：</p>
+      <p>一場 meetup 在 Luma 上只是一個頁面，背後卻是找場地、排講者、審報名、準備貼紙和餐點、當天親自幫大家報到，還有活動後的回顧與謝函。今年你們把這些事做了二十次。</p>
+      <p>因為你們，台灣有一群人在週四晚上帶著筆電來寫 Skill 的 evals，有人在雨天準時出現在產品圓桌，有人在 Lightning Talk 上台分享自己做的東西，也有人在中秋節的草地上認識了新朋友。這些連結不會出現在任何報表上，但它們真的發生了。</p>
+      <p>謝謝你們讓「一起用 Claude 做東西」在台灣變成一件有溫度的事。明年見。</p>
+      <p class="sig">Crystal</p>
+      <details class="fold" open><summary class="crew">也謝謝今年一起掛名的夥伴與場地</summary><p class="crew">也謝謝今年一起掛名主辦與協辦的夥伴：Ling Wu、Raj Sivakumar、Hana Chang（花水木）、Leo Chiang、Cloudia Xu、Peter、Ly、mashbean、Jocelyn、Jade Lu、Nicci Yin、Wilson Huang、Mu Jou、Eason Hu、Joseph、Felice Wu、David Tseng、Evan；以及在活動頁上被點名感謝的場地與支持夥伴：中研院、PicCollage、Futureward Central、Zeabur 團隊、AAMA、Appier、N24 台北方舟、Onboard 與 FUTUREMODE、TABEI、給行銷人的 AI 小聚、獎金獵人、國立臺北科技大學、MAJI、AppWorks、AWS、Microsoft、Zettabyte，還有支持這些社群活動的 Anthropic 團隊。</p></details>
+    </div>
+    <div class="amb" aria-label="三位大使今年主辦的場次">
+      <div><span class="n">11</span><strong>Natalie Lin</strong><small>台北主題 meetup 系列，從 Claude Code for Everyone 到 x Venture Capital</small></div>
+      <div><span class="n">8</span><strong>Justin Shaw</strong><small>開發者工作坊系列：Skill Evals、Build Day、Mods，還有校園場</small></div>
+      <div><span class="n">3</span><strong>高見龍</strong><small>把社群帶到高雄與台中，並一起辦中秋 BBQ</small></div>
+      <p class="src" style="margin:0">場次以 Luma 上列為主辦人的活動計算，中秋 BBQ 三位各算一場。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band src">
+  <div class="wrap">
+    <details class="fold" open><summary>資料怎麼來的</summary>
+    <ul>
+      <li>活動清單：Luma 上 Claude Community Events 行事曆的公開活動頁，比對 2026 年 1 月到 12 月 11 日間在台灣舉辦的場次。</li>
+      <li>人數：只放公開頁或主辦人公開說過的數字。3 月與高雄的數字出自 Natalie Feng Lin 的 Substack 回顧；台中出自 Luma 頁面；11 月出自主辦人的活動通知。</li>
+      <li>勾選與暱稱：存在這個網站上，所有人都看得到你勾了哪幾場；想撤回，把勾選取消就好。</li>
+    </ul></details>
+    <div class="design">
+      <strong>設計理念</strong>
+      <p>這一年的 20 場活動，用三個顏色、三種圖形、三個元素來畫。</p>
+      <p>米白、墨黑、陶土橘是 Claude 的底色；圓、方、線是最基本也最誠實的形狀。</p>
+      <p>每張圖都有一個圓、一座城市、一件那天發生的事。白天是太陽，晚上是月亮，地標說的是在哪裡，中間的圖形說的是那場活動的本質。</p>
+      <p>規則越少，越能把注意力留給真正重要的東西：那天來的人。</p>
+      <p style="color:var(--mute)">主圖設計：Claude（和 Crystal 一起改了三版）</p>
+    </div>
+    <div class="foot"><span>這是社群成員自發整理的回顧，不是 Anthropic 官方頁面。</span><button class="btn s" id="ambBtn">大使登入</button></div>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlgForm">
+    <strong>大使登入</strong>
+    <p class="src" style="margin:6px 0 0">輸入通行碼後，每張照片右下角會出現「換照片」。</p>
+    <input id="code" type="password" autocomplete="off" aria-label="通行碼">
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" value="cancel" type="button" id="dlgX">取消</button><button class="btn p" id="dlgOk" type="submit">登入</button></div>
+  </form>
+</dialog>
+<dialog id="cardDlg">
+  <strong>你的 2026 年度小卡</strong>
+  <img id="cardOut" alt="你的 2026 年度小卡" style="margin-top:10px">
+  <div class="row"><button class="btn" id="cardX" type="button">關閉</button><button class="btn" id="cardShare" type="button" hidden>分享</button><button class="btn p" id="cardDl" type="button">存成圖片</button></div>
+</dialog>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const SLUGS={{SLUGS}};
+const $=s=>document.querySelector(s);
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)};
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let id=ls.get("ctw26.id");
+if(!id||!/^[a-z0-9-]{16,64}$/.test(id)){id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)+"-x").toLowerCase().replace(/[^a-z0-9-]/g,"");ls.set("ctw26.id",id)}
+let me={name:ls.get("ctw26.name")||"",events:[]};
+let state={attend:{},photos:{}};
+let code=(()=>{try{return sessionStorage.getItem("ctw26.code")||""}catch{return ""}})();
+
+function renderMe(){
+  const n=me.events.length;
+  $("#nick").value=me.name;
+  $("#mycard").classList.toggle("on",n>0);
+  $("#meText").textContent=me.name?`${me.name}，你今年勾了 ${n} 場。想改暱稱可以在右邊改。`:"今年你去了哪幾場？填一個暱稱，再到下面的時間軸勾選。你的暱稱會公開顯示在你勾選的活動旁邊。";
+  for(const s of SLUGS){
+    const on=me.events.includes(s);
+    const cb=document.querySelector(`input[data-went="${s}"]`);
+    if(cb&&cb!==document.activeElement){cb.checked=on}
+    if(cb)cb.closest(".chk").classList.toggle("on",on);
+    const tk=document.querySelector(`.tk[data-s="${s}"]`);
+    if(tk)tk.classList.toggle("went",on);
+  }
+}
+function renderWho(){
+  for(const s of SLUGS){
+    const el=document.querySelector(`[data-who="${s}"]`);if(!el)continue;
+    const names=(state.attend[s]||[]).filter(Boolean);
+    el.textContent=names.length?`${names.length} 人勾選：${names.slice(0,8).join("、")}${names.length>8?` 等`:""}`:"還沒有人勾選";
+  }
+  const total=Object.values(state.attend).reduce((a,b)=>a+b.length,0);
+  if(state.members>0){$("#nMembers").textContent=state.members;$("#nMembersL").textContent=`位成員一起勾了 ${total} 次`}
+}
+function renderPhotos(){
+  document.querySelectorAll(".ph[data-key]").forEach(box=>{
+    const k=box.dataset.key,v=state.photos[k];
+    let img=box.querySelector(":scope > img");
+    if(v){if(!img){img=document.createElement("img");img.alt="";img.loading="lazy";box.prepend(img)}const src=`/api/photo/${k}?v=${v}`;if(img.getAttribute("src")!==src)img.src=src;box.querySelector(".ph0").style.display="none"}
+    else{if(img)img.remove();box.querySelector(".ph0").style.display=""}
+  });
+}
+async function load(){
+  try{const r=await fetch("/api/state",{cache:"no-store"});if(r.ok){state=await r.json();renderWho();renderPhotos()}}catch{}
+}
+async function loadMe(){
+  try{const r=await fetch("/api/member?id="+encodeURIComponent(id),{cache:"no-store"});if(r.ok){const d=await r.json();if(d.name){me={name:d.name,events:d.events||[]};ls.set("ctw26.name",d.name)}renderMe()}}catch{}
+}
+let saving=Promise.resolve();
+function save(){
+  if(typeof DEMO!=="undefined"&&DEMO)return Promise.resolve();
+  const body=JSON.stringify({id,name:me.name,events:me.events});
+  saving=saving.then(async()=>{
+    try{const r=await fetch("/api/member",{method:"POST",headers:{"content-type":"application/json"},body});
+      if(!r.ok)throw 0;await load()}catch{toast("沒有存到，等一下再試一次")}
+  });
+  return saving;
+}
+$("#saveNick").addEventListener("click",()=>{
+  const v=$("#nick").value.replace(/\s+/g," ").trim().slice(0,20);
+  if(!v){toast("先填一個暱稱");$("#nick").focus();return}
+  me.name=v;ls.set("ctw26.name",v);renderMe();save();toast("好，現在可以勾選了");
+});
+$("#nick").addEventListener("keydown",e=>{if(e.key==="Enter")$("#saveNick").click()});
+document.addEventListener("change",e=>{
+  const s=e.target.dataset&&e.target.dataset.went;if(!s)return;
+  if(!me.name){e.target.checked=false;toast("先在上面填一個暱稱");$("#nick").focus();return}
+  me.events=e.target.checked?[...new Set([...me.events,s])]:me.events.filter(x=>x!==s);
+  renderMe();save();
+});
+/* ambassadors */
+function setAmb(on){document.body.classList.toggle("amb",on);$("#ambBtn").textContent=on?"大使登出":"大使登入"}
+$("#ambBtn").addEventListener("click",()=>{
+  if(document.body.classList.contains("amb")){code="";try{sessionStorage.removeItem("ctw26.code")}catch{}setAmb(false);return}
+  $("#code").value="";$("#dlg").showModal();
+});
+$("#dlgX").addEventListener("click",()=>$("#dlg").close());
+$("#dlgForm").addEventListener("submit",async e=>{
+  e.preventDefault();const c=$("#code").value.trim();if(!c)return;
+  const r=await fetch("/api/verify",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:c})}).catch(()=>null);
+  if(r&&r.ok){code=c;try{sessionStorage.setItem("ctw26.code",c)}catch{}setAmb(true);$("#dlg").close();toast("已登入，可以換照片了")}
+  else toast(r&&r.status===429?"試太多次了，等一分鐘再試":"通行碼不對");
+});
+let target="";
+document.addEventListener("click",async e=>{
+  const up=e.target.closest("[data-up]"),rm=e.target.closest("[data-rm]");
+  if(up){target=up.dataset.up;$("#file").value="";$("#file").click()}
+  if(rm){
+    const k=rm.dataset.rm;if(!state.photos[k])return;
+    const r=await fetch("/api/photo/"+k,{method:"DELETE",headers:{"x-ambassador-code":code}}).catch(()=>null);
+    if(r&&r.ok){toast("照片移除了");load()}else toast("沒有移除成功");
+  }
+});
+function shrink(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{const m=1600,k=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),"image/jpeg",.85)};
+    img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u;
+  });
+}
+$("#file").addEventListener("change",async()=>{
+  const f=$("#file").files[0];if(!f||!target)return;
+  toast("上傳中…");
+  try{
+    const b=await shrink(f);
+    const r=await fetch("/api/photo/"+target,{method:"POST",headers:{"content-type":"image/jpeg","x-ambassador-code":code},body:b});
+    if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.error||"")}
+    toast("照片換好了");load();
+  }catch(err){toast(err&&err.message?err.message:"上傳沒有成功")}
+});
+/* cards */
+const SHORT={{SHORT}};
+const DEMO=new URLSearchParams(location.search).has("demo");
+const COL={iv:"#F0EEE6",ink:"#1F1E1D",clay:"#C96442"};
+const TC='"Noto Sans TC",system-ui,sans-serif',NUM='"Inter Tight","Noto Sans TC",sans-serif';
+const SPECIAL=["claude-kaohsiung","claude-taichung","claude-taipei-10"];
+async function fontsReady(){try{await Promise.all([document.fonts.load('900 64px "Noto Sans TC"'),document.fonts.load('400 40px "Noto Sans TC"'),document.fonts.load('700 120px "Inter Tight"')]);await document.fonts.ready}catch{}}
+function dotGrid(g,x0,y0,step,r,mode){SLUGS.forEach((s,i)=>{const x=x0+(i%5)*step,y=y0+Math.floor(i/5)*step,m=mode(s);g.beginPath();g.arc(x,y,r,0,Math.PI*2);if(m==="ring"){g.lineWidth=6;g.strokeStyle=COL.ink;g.beginPath();g.arc(x,y,r-3,0,Math.PI*2);g.stroke()}else{g.fillStyle=m==="clay"?COL.clay:COL.ink;g.fill()}})}
+function wrapText(g,text,x,y,maxW,lh,maxY){let line="";for(const ch of text){if(g.measureText(line+ch).width>maxW){if(y+lh>maxY){g.fillText(line.slice(0,-1)+"…",x,y);return y}g.fillText(line,x,y);y+=lh;line=ch}else line+=ch}if(line)g.fillText(line,x,y);return y}
+function base(g){g.fillStyle=COL.iv;g.fillRect(0,0,1080,1350);g.textBaseline="alphabetic";g.fillStyle=COL.ink}
+function foot(g){g.fillStyle=COL.ink;g.font=`400 30px ${TC}`;g.fillText("claude-taiwan-2026.netlify.app",90,1290)}
+function drawStat(c){
+  const g=c.getContext("2d");base(g);
+  g.fillStyle=COL.clay;g.beginPath();g.arc(870,220,120,0,Math.PI*2);g.fill();
+  g.fillStyle=COL.ink;g.font=`500 44px ${TC}`;g.fillText("台灣 Claude 社群",90,170);
+  g.font=`700 230px ${NUM}`;g.fillText("2026",78,400);
+  g.font=`900 76px ${TC}`;g.fillText("年度回顧",90,505);
+  [["20","場活動"],["3","座城市"],["3","位大使"]].forEach(([n,l],i)=>{const x=90+i*320;g.font=`700 150px ${NUM}`;g.fillText(n,x,720);g.font=`500 38px ${TC}`;g.fillText(l,x,780)});
+  dotGrid(g,330,890,105,34,s=>SPECIAL.includes(s)?"clay":"ink");
+  foot(g);
+}
+function drawMine(c){
+  const g=c.getContext("2d");base(g);
+  g.fillStyle=COL.clay;g.beginPath();g.arc(880,200,110,0,Math.PI*2);g.fill();
+  g.fillStyle=COL.ink;g.font=`900 64px ${TC}`;g.fillText("我的 2026",90,165);g.fillText("Claude 台灣",90,245);
+  let nm=me.name||"";g.font=`900 110px ${TC}`;while(g.measureText(nm).width>900&&nm.length>1)nm=nm.slice(0,-1);g.fillText(nm,90,440);
+  const ev=SLUGS.filter(s=>me.events.includes(s));
+  g.font=`500 44px ${TC}`;g.fillText("今年去了",90,560);
+  g.fillStyle=COL.clay;g.font=`700 210px ${NUM}`;g.fillText(String(ev.length),82,770);
+  const w=g.measureText(String(ev.length)).width;g.fillStyle=COL.ink;g.font=`900 64px ${TC}`;g.fillText("場",100+w,770);
+  const cities=["台北","台中","高雄"].filter(ct=>ev.some(s=>SHORT[s][2]===ct));
+  g.font=`500 40px ${TC}`;g.fillText(cities.join(" · "),90,850);
+  dotGrid(g,620,560,92,30,s=>me.events.includes(s)?"clay":"ring");
+  g.fillStyle=COL.ink;g.font=`400 34px ${TC}`;{let y=960,line="";const items=ev.map(s=>SHORT[s][0]+" "+SHORT[s][1]);items.forEach((it,i)=>{const piece=it+(i<items.length-1?"、":"");if(line&&g.measureText(line+piece).width>900){g.fillText(line,90,y);y+=52;line=""}line+=piece});if(line&&y<=1210)g.fillText(line,90,y)}
+  foot(g);
+}
+function blobOf(c){return new Promise(r=>c.toBlob(r,"image/png"))}
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+const statC=$("#statCanvas");
+fontsReady().then(()=>drawStat(statC));
+$("#dlStat").addEventListener("click",async()=>{await fontsReady();drawStat(statC);download(await blobOf(statC),"claude-taiwan-2026-stats.png")});
+let mineBlob=null;
+$("#makeCard").addEventListener("click",async()=>{
+  if(!me.events.length){toast("先勾選你去過的場次");return}
+  await fontsReady();const c=document.createElement("canvas");c.width=1080;c.height=1350;drawMine(c);
+  mineBlob=await blobOf(c);const out=$("#cardOut");if(out.src)URL.revokeObjectURL(out.src);out.src=URL.createObjectURL(mineBlob);
+  const f=new File([mineBlob],"my-2026-claude-taiwan.png",{type:"image/png"});
+  $("#cardShare").hidden=!(navigator.canShare&&navigator.canShare({files:[f]}));
+  $("#cardDlg").showModal();
+});
+$("#cardX").addEventListener("click",()=>$("#cardDlg").close());
+$("#cardDl").addEventListener("click",()=>{if(mineBlob)download(mineBlob,"my-2026-claude-taiwan.png")});
+$("#cardShare").addEventListener("click",async()=>{if(!mineBlob)return;try{await navigator.share({files:[new File([mineBlob],"my-2026-claude-taiwan.png",{type:"image/png"})],title:"我的 2026 Claude 台灣"})}catch{}});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-dl]");if(!b)return;
+  const img=new Image();img.onload=async()=>{const c=document.createElement("canvas");c.width=1600;c.height=1200;c.getContext("2d").drawImage(img,0,0,1600,1200);download(await blobOf(c),`claude-taiwan-${b.dataset.name}.png`)};
+  img.onerror=()=>toast("下載沒有成功");img.src=`/covers/${b.dataset.dl}.svg`;
+});
+if(DEMO){me={name:"示範小卡",events:["claude-taipei-2","claude-taipei-4","claude-taichung","claude-chk0","claude-taipei-10","claude-9gpx"]};toast("這是示範模式，勾選不會存起來")}
+if(matchMedia("(max-width:600px)").matches)document.querySelectorAll("details.fold").forEach(d=>d.open=false);
+setAmb(!!code);
+renderMe();load();if(!DEMO)loadMe();
+setInterval(()=>{if(!document.hidden)load()},30000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { E } from "./events.js";
+import { mkdirSync } from "node:fs";
+import { coverSvg, NIGHT } from "./lib/covers.mjs";
+mkdirSync("public/covers", { recursive: true });
+for (const k of ["_hero", ...E.map((e) => e[8])]) writeFileSync(`public/covers/${k}.svg`, coverSvg(k));
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const md = (d) => { const [, m, dd] = d.split("-"); return +m + "/" + +dd; };
+const mn = ["1 月","2 月","3 月","4 月","5 月","6 月","7 月","8 月","9 月","10 月","11 月","12 月"];
+const board = mn.map((m, i) => {
+  const ev = E.filter((e) => +e[0].slice(5, 7) === i + 1);
+  const tks = ev.map((e) => `<a class="tk ${e[4] === "n" ? "" : e[4]}" data-s="${e[8]}" href="#e-${e[8]}" title="${esc(e[2])}"><i>${md(e[0])}</i>${esc(e[3])}</a>`).join("");
+  return `<div class="mo"><h3>${m}${ev.length ? ` <small>${ev.length} 場</small>` : ""}</h3>${tks || '<span class="empty">—</span>'}</div>`;
+}).join("");
+const tl = E.map((e) => `<li id="e-${e[8]}"><div class="dt"><b>${md(e[0])}</b><span>星期${e[1]}</span></div><div><h4><a href="https://luma.com/${e[8]}" rel="noopener">${esc(e[2])}</a></h4><p>${esc(e[5])}</p><p class="meta"><span class="tag">${esc(e[9])}</span>${esc(e[6])}<span class="lg"> · 主辦：${esc(e[7])}</span></p><div class="went-row"><label class="chk"><input type="checkbox" data-went="${e[8]}">我有去</label><span class="who" data-who="${e[8]}"></span></div></div><div class="ph" data-key="${e[8]}"><div class="ph0"><img src="/covers/${e[8]}.svg" alt="${md(e[0])} ${esc(e[3])} 主圖" loading="lazy" width="800" height="600"></div><div class="edit"><button class="btn s p" data-up="${e[8]}">換照片</button><button class="btn s" data-rm="${e[8]}">移除</button></div></div></li>`).join("");
+const kit = ["_hero", ...E.map((e) => e[8])].map((k) => { const e = E.find((x) => x[8] === k); const label = e ? `${md(e[0])} ${esc(e[3])}` : "年度主視覺"; return `<figure><img src="/covers/${k}.svg" alt="" loading="lazy" width="800" height="600"><figcaption>${label}</figcaption><button class="btn s" data-dl="${k}" data-name="${e ? e[0] + "-" + k : "2026-hero"}">下載 PNG</button></figure>`; }).join("");
+let t = readFileSync("template.html", "utf8");
+t = t.replace("{{BOARD}}", board).replace("{{TL}}", tl).replace("{{KIT}}", kit).replace("{{SHORT}}", JSON.stringify(Object.fromEntries(E.map((e) => [e[8], [md(e[0]), e[3], e[6].includes("高雄") ? "高雄" : e[6].includes("台中") ? "台中" : "台北"]])))).replace("{{SLUGS}}", JSON.stringify(E.map((e) => e[8])));
+writeFileSync("public/index.html", t);
+console.log("ok", t.length);
